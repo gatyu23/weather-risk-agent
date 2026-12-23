@@ -30,7 +30,7 @@ output reproducible and auditable while preserving a natural conversational surf
   winter, flood, wind (a hurricane proxy), and heat sub-scores, each built from
   normalized weather metrics. All weights and thresholds live in `app/config.py`, and
   every score decomposes into the metrics that produced it.
-- **Agent:** An AI agent (Google Gemini) interprets each question, decides which
+- **Agent:** An AI agent interprets each question, decides which
   tools to call to pull the relevant numbers from the deterministic engine, and
   explains the result in plain language — handling natural follow-ups along the way.
   Its output is kept structured and grounded, so the model orchestrates and explains
