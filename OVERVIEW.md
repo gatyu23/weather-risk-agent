@@ -30,11 +30,11 @@ output reproducible and auditable while preserving a natural conversational surf
   winter, flood, wind (a hurricane proxy), and heat sub-scores, each built from
   normalized weather metrics. All weights and thresholds live in `app/config.py`, and
   every score decomposes into the metrics that produced it.
-- **Agent:** A Gemini function-calling loop over a small set of typed tools in
-  `app/agent/tools.py` (rank_hubs, compare_hubs, get_hub_metric, explain_hub_risk,
-  list_hubs). The final answer is constrained by a JSON `response_schema` and
-  re-validated with Pydantic; tool arguments are validated too, so both LLM↔code
-  boundaries are strictly typed.
+- **Agent:** An AI agent (Google Gemini) interprets each question, decides which
+  tools to call to pull the relevant numbers from the deterministic engine, and
+  explains the result in plain language — handling natural follow-ups along the way.
+  Its output is kept structured and grounded, so the model orchestrates and explains
+  but never invents a figure.
 - **Interface & API:** A FastAPI service (`app/api/main.py`) serves a single-page chat
   UI from `web/` and exposes the same capabilities as JSON endpoints.
 - **Storage:** SQLite holds the hub registry, the weather cache, and a timestamped
