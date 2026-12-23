@@ -1,6 +1,6 @@
 # Weather Risk Intelligence Agent — Overview
 
-**URL** https://weather-risk-agent-zgj6.onrender.com
+**Live deployment:** https://weather-risk-agent-zgj6.onrender.com
 **Source:** https://github.com/gatyu23/weather-risk-agent
 
 ## The problem
@@ -44,6 +44,8 @@ output reproducible and auditable while preserving a natural conversational surf
 Deterministic ranking ✓ · conversational chat UI ✓ · HTTP API ✓ · enforced JSON
 schema ✓ · evaluation set + runner ✓ · explicit assumptions/uncertainty ✓ ·
 scheduled/webhook risk-change alert bonus ✓.
+Validated by an offline unit-test suite (24 tests) and an integration eval (12 cases)
+covering both the deterministic engine and the agent's tool selection and grounding.
 
 ## Assumptions & scope
 The scoring weights are transparent heuristics calibrated to US climate norms, not
