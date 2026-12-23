@@ -1,6 +1,6 @@
 # Weather Risk Intelligence Agent — Overview
 
-**Live demo:** https://weather-risk-agent-zgj6.onrender.com
+**URL** https://weather-risk-agent-zgj6.onrender.com
 **Source:** https://github.com/gatyu23/weather-risk-agent
 
 ## The problem
