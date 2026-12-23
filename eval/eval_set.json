@@ -1,0 +1,81 @@
+{
+  "description": "Evaluation set for the Weather Risk Intelligence Agent. Deterministic cases validate the scoring engine directly (no LLM, always run). Agent cases validate the LLM's tool selection and that it grounds answers in real hubs/data (run only when GEMINI_API_KEY is set).",
+  "deterministic": [
+    {
+      "id": "det-midwest-winter-top",
+      "kind": "ranking_top",
+      "description": "Minneapolis is the most winter-exposed Midwest hub",
+      "region": "Midwest", "hazard": "winter", "expected_top": "minneapolis"
+    },
+    {
+      "id": "det-overall-top",
+      "kind": "ranking_top",
+      "description": "Houston has the highest overall WDRS",
+      "region": null, "hazard": null, "expected_top": "houston"
+    },
+    {
+      "id": "det-heat-leader",
+      "kind": "hazard_leader",
+      "description": "Phoenix leads on heat risk",
+      "hazard": "heat", "expected_hub": "phoenix"
+    },
+    {
+      "id": "det-winter-leader",
+      "kind": "hazard_leader",
+      "description": "Denver leads on winter risk",
+      "hazard": "winter", "expected_hub": "denver"
+    },
+    {
+      "id": "det-wind-leader",
+      "kind": "hazard_leader",
+      "description": "Houston leads on wind/hurricane risk",
+      "hazard": "wind", "expected_hub": "houston"
+    },
+    {
+      "id": "det-denver-snow-pct",
+      "kind": "metric_value",
+      "description": "~4.7% of days in Denver last year had snowfall",
+      "hub": "denver", "metric": "snowfall_days", "period": "last_year",
+      "field": "percent_of_days", "expected": 4.7, "tol": 1.5
+    },
+    {
+      "id": "det-miami-no-winter",
+      "kind": "hazard_score",
+      "description": "Miami has effectively no winter risk",
+      "hub": "miami", "hazard": "winter", "expected": 0.0, "tol": 2.0
+    },
+    {
+      "id": "det-houston-gt-miami-wind",
+      "kind": "compare_hazard",
+      "description": "Houston has higher wind risk than Miami",
+      "hub_a": "houston", "hub_b": "miami", "hazard": "wind",
+      "expected_higher": "houston"
+    }
+  ],
+  "agent": [
+    {
+      "id": "agent-midwest-winter",
+      "question": "Which hubs in the Midwest are most exposed to winter disruption?",
+      "expect_tools": ["rank_hubs"],
+      "expect_hubs": ["Minneapolis"]
+    },
+    {
+      "id": "agent-compare-miami-houston",
+      "question": "Compare Miami and Houston in terms of hurricane and flood exposure.",
+      "expect_tools": ["compare_hubs"],
+      "expect_hubs": ["Miami", "Houston"]
+    },
+    {
+      "id": "agent-denver-snow",
+      "question": "What percentage of days in Denver last year had snowfall?",
+      "expect_tools": ["get_hub_metric"],
+      "expect_hubs": ["Denver"]
+    },
+    {
+      "id": "agent-why-dallas",
+      "question": "Why is the Dallas hub's weather disruption risk high?",
+      "expect_tools": ["explain_hub_risk"],
+      "expect_hubs": ["Dallas"]
+    }
+  ]
+}

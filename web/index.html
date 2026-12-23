@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Risk Intelligence Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">⛈️</span>
+      <div>
+        <h1>Weather Risk Intelligence Agent</h1>
+        <p class="sub">Which hubs are most exposed to weather disruption?</p>
+      </div>
+    </div>
+    <div id="status" class="status" title="API status">checking…</div>
+  </header>
+
+  <main>
+    <section id="chat" class="chat" aria-live="polite"></section>
+
+    <div id="suggestions" class="suggestions"></div>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <input id="input" type="text" maxlength="2000"
+             placeholder="Ask about hub weather risk…" aria-label="Message" />
+      <button id="send" type="submit">Send</button>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

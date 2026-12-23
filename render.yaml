@@ -1,0 +1,25 @@
+# Render Blueprint — deploys the Weather Risk Intelligence Agent as a public web service.
+#
+# One-time setup:
+#   1. Push this repo to GitHub (the repo root must be this folder, so that app/ is
+#      directly inside it).
+#   2. On render.com: New + -> Blueprint -> pick the repo. Render reads this file.
+#   3. In the service's Environment tab, set GEMINI_API_KEY to your key
+#      (it is intentionally NOT stored here, so it never lands in git).
+#
+# After that, every git push auto-redeploys. The public URL appears at the top of
+# the service page.
+services:
+  - type: web
+    name: weather-risk-agent
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.api.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: GEMINI_MODEL
+        value: "gemini-3.5-flash-lite"
+      - key: GEMINI_API_KEY
+        sync: false   # set manually in the Render dashboard; never commit the key
